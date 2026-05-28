@@ -1,0 +1,54 @@
+# ═══════════════════════════════════════════════
+# robots.txt — Facilit
+# https://seudominio.com.br/robots.txt
+# ═══════════════════════════════════════════════
+
+# ── Crawlers gerais ─────────────────────────────
+User-agent: *
+Allow: /
+
+# Bloqueia assets desnecessários para indexação
+Disallow: /shared/
+Disallow: /*.json$
+
+# ── Google ──────────────────────────────────────
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+# ── Bing ────────────────────────────────────────
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# ── Bots de AI (opcional: bloquear scraping) ────
+# Descomente as linhas abaixo para bloquear
+# modelos de IA de treinar com seu conteúdo.
+#
+# User-agent: GPTBot
+# Disallow: /
+#
+# User-agent: CCBot
+# Disallow: /
+#
+# User-agent: anthropic-ai
+# Disallow: /
+#
+# User-agent: Google-Extended
+# Disallow: /
+
+# ── Bots maliciosos conhecidos ───────────────────
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+User-agent: MJ12bot
+Disallow: /
+
+# ── Sitemap ─────────────────────────────────────
+Sitemap: https://seudominio.com.br/sitemap.xml
+
+# ── Host canônico ────────────────────────────────
+Host: seudominio.com.br

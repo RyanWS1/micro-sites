@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de INSS e IR | Facilit</title>
+  <meta name="description" content="Simule INSS, IRRF e salário líquido em um layout único da Facilit." />
+  <link rel="stylesheet" href="/shared/theme.css?v=3" />
+</head>
+<body class="theme-inss">
+  <!--#include virtual="/shared/header.html" -->
+  <div class="page-layout">
+    <aside class="page-rail page-rail--left" aria-label="Publicidade lateral esquerda">
+      <div class="page-rail__inner">
+        <div class="ad-slot ad-slot--sidebar">AdSense lateral esquerda</div>
+      </div>
+    </aside>
+
+    <div class="page-center">
+      <div class="page-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Início</a> / <a href="/inss/">INSS e IR</a>
+        </nav>
+
+    <section class="hero">
+      <div class="hero-badge">Folha</div>
+      <h1>Calculadora de INSS e IR</h1>
+      <p>Veja os descontos em folha, a base tributável e o salário líquido usando uma memória de cálculo enxuta.</p>
+    </section>
+
+        <main class="page-main">
+          <section class="card">
+        <h2 class="card-title">Dados do trabalhador</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="inss-bruto">Salário bruto (R$)</label>
+            <input id="inss-bruto" type="number" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="inss-dependentes">Dependentes</label>
+            <input id="inss-dependentes" type="number" min="0" step="1" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="inss-outras">Outras deduções IR (R$)</label>
+            <input id="inss-outras" type="number" min="0" step="0.01" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="inss-modelo">Modelo do IR</label>
+            <select id="inss-modelo">
+              <option value="legal">Deduções legais</option>
+              <option value="simplificado">Desconto simplificado mensal</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <button class="cta" type="button" onclick="calcularInss()">Calcular descontos</button>
+
+      <div class="ad-slot">Espaço para AdSense entre formulário e resultado</div>
+
+      <section id="inss-resultado" class="result" aria-live="polite">
+        <div class="result-head">
+          <h2>Resumo da folha</h2>
+          <div id="inss-liquido" class="result-total">R$ 0,00</div>
+        </div>
+        <div class="result-body">
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-label">INSS</div>
+              <div id="inss-desconto" class="summary-value">R$ 0,00</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">IRRF</div>
+              <div id="ir-desconto" class="summary-value">R$ 0,00</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Base de cálculo</div>
+              <div id="ir-base" class="summary-value">R$ 0,00</div>
+            </div>
+          </div>
+
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Etapa</th>
+                <th>Base</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody id="inss-body"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">Líquido estimado</td>
+                <td id="inss-liquido-tab" class="money">R$ 0,00</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="info-note">
+            Esta versão mantém uma lógica simplificada de tabela progressiva. Se você precisar, depois eu também atualizo as faixas para o ano exato que pretende publicar.
+          </div>
+        </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <aside class="page-rail page-rail--right" aria-label="Publicidade lateral direita">
+      <div class="page-rail__inner">
+        <div class="ad-slot ad-slot--sidebar">AdSense lateral direita</div>
+      </div>
+    </aside>
+  </div>
+  <!--#include virtual="/shared/footer.html" -->
+  <script>
+    const moeda = (value) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    const FAIXAS_INSS = [
+      { ate: 1518.0, aliquota: 0.075 },
+      { ate: 2793.88, aliquota: 0.09 },
+      { ate: 4190.83, aliquota: 0.12 },
+      { ate: 8157.41, aliquota: 0.14 }
+    ];
+
+    const FAIXAS_IR = [
+      { ate: 2259.2, aliquota: 0, deducao: 0 },
+      { ate: 2826.65, aliquota: 0.075, deducao: 169.44 },
+      { ate: 3751.05, aliquota: 0.15, deducao: 381.44 },
+      { ate: 4664.68, aliquota: 0.225, deducao: 662.77 },
+      { ate: Infinity, aliquota: 0.275, deducao: 896.0 }
+    ];
+
+    function calcInssProgressivo(bruto) {
+      let total = 0;
+      let piso = 0;
+      for (const faixa of FAIXAS_INSS) {
+        const baseFaixa = Math.min(bruto, faixa.ate) - piso;
+        if (baseFaixa <= 0) break;
+        total += baseFaixa * faixa.aliquota;
+        piso = faixa.ate;
+      }
+      return total;
+    }
+
+    function calcIr(base) {
+      const faixa = FAIXAS_IR.find((item) => base <= item.ate);
+      return Math.max(0, base * faixa.aliquota - faixa.deducao);
+    }
+
+    function calcularInss() {
+      const bruto = Number(document.getElementById("inss-bruto").value || 0);
+      const dependentes = Number(document.getElementById("inss-dependentes").value || 0);
+      const outras = Number(document.getElementById("inss-outras").value || 0);
+      const modelo = document.getElementById("inss-modelo").value;
+
+      if (!bruto) {
+        alert("Informe o salário bruto.");
+        return;
+      }
+
+      const inss = calcInssProgressivo(bruto);
+      const deducaoDependentes = dependentes * 189.59;
+      const descontoSimplificado = 564.8;
+      const baseIr = Math.max(0, bruto - inss - (modelo === "simplificado" ? descontoSimplificado : deducaoDependentes + outras));
+      const ir = calcIr(baseIr);
+      const liquido = bruto - inss - ir;
+
+      const linhas = [
+        ["Salário bruto", "Remuneração mensal", bruto],
+        ["INSS", "Tabela progressiva", -inss],
+        ["Base do IR", modelo === "simplificado" ? "Com desconto simplificado" : "Após deduções legais", baseIr],
+        ["IRRF", "Tabela mensal", -ir]
+      ];
+
+      document.getElementById("inss-body").innerHTML = linhas.map(([nome, base, valor]) => `
+        <tr>
+          <td>${nome}</td>
+          <td class="muted">${base}</td>
+          <td class="money ${valor < 0 ? "negative" : ""}">${moeda(valor)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("inss-desconto").textContent = moeda(inss);
+      document.getElementById("ir-desconto").textContent = moeda(ir);
+      document.getElementById("ir-base").textContent = moeda(baseIr);
+      document.getElementById("inss-liquido").textContent = moeda(liquido);
+      document.getElementById("inss-liquido-tab").textContent = moeda(liquido);
+
+      const result = document.getElementById("inss-resultado");
+      result.classList.add("is-visible");
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  </script>
+</body>
+</html>

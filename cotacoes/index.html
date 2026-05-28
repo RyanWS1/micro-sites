@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Cotações | Facilit</title>
+  <meta name="description" content="Painel de cotações em tempo real para moedas e cripto, usando a skin dark da Facilit." />
+  <link rel="stylesheet" href="/shared/theme.css?v=3" />
+  <style>
+    .ticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    .ticker-card {
+      padding: 18px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .ticker-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: var(--accent);
+    }
+    .ticker-pair {
+      color: var(--text-muted);
+      font: 700 12px/1.4 var(--font-mono);
+      text-transform: uppercase;
+    }
+    .ticker-price {
+      margin: 8px 0 6px;
+      font: 800 28px/1.1 var(--font-mono);
+    }
+    .ticker-change.up { color: var(--success); }
+    .ticker-change.down { color: var(--danger); }
+    .ticker-meta {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font: 12px/1.4 var(--font-mono);
+    }
+    .market-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      color: var(--text-muted);
+      font: 12px/1.4 var(--font-mono);
+    }
+    .market-status__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--success);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--success) 60%, transparent);
+    }
+    .market-status.is-error .market-status__dot {
+      background: var(--danger);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--danger) 60%, transparent);
+    }
+    .market-error {
+      display: none;
+      padding: 14px 16px;
+      border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--border-color));
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+      color: var(--text-main);
+      font-size: 14px;
+    }
+    .market-error.is-visible {
+      display: block;
+    }
+  </style>
+</head>
+<body class="theme-cotacoes">
+  <!--#include virtual="/shared/header.html" -->
+  <div class="page-layout">
+    <aside class="page-rail page-rail--left" aria-label="Publicidade lateral esquerda">
+      <div class="page-rail__inner">
+        <div class="ad-slot ad-slot--sidebar">AdSense lateral esquerda</div>
+      </div>
+    </aside>
+
+    <div class="page-center">
+      <div class="page-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Início</a> / <a href="/cotacoes/">Cotações</a>
+        </nav>
+
+    <section class="hero">
+      <div class="hero-badge">Ao vivo</div>
+      <h1>Painel de cotações</h1>
+      <p>Visual escuro, leitura rápida e atualização automática via AwesomeAPI para os principais pares acompanhados pela Facilit.</p>
+      <div class="market-status" id="market-status">
+        <span class="market-status__dot" aria-hidden="true"></span>
+        <span id="market-status-text">Conectando aos dados do mercado...</span>
+      </div>
+    </section>
+
+        <main class="page-main">
+          <div class="ad-slot">Espaço para AdSense no topo do painel</div>
+          <div class="market-error" id="market-error" role="alert">
+            Não foi possível atualizar as cotações agora. O painel vai tentar novamente automaticamente em 30 segundos.
+          </div>
+          <section class="ticker-grid" id="ticker-grid" aria-live="polite">
+        <article class="ticker-card"><div class="ticker-pair">Carregando...</div><div class="ticker-price">--</div></article>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <aside class="page-rail page-rail--right" aria-label="Publicidade lateral direita">
+      <div class="page-rail__inner">
+        <div class="ad-slot ad-slot--sidebar">AdSense lateral direita</div>
+      </div>
+    </aside>
+  </div>
+  <!--#include virtual="/shared/footer.html" -->
+  <script>
+    const ativos = [
+      ["USD-BRL", "Dólar"],
+      ["EUR-BRL", "Euro"],
+      ["GBP-BRL", "Libra"],
+      ["BTC-BRL", "Bitcoin"],
+      ["ETH-BRL", "Ethereum"],
+      ["USDT-BRL", "Tether"]
+    ];
+
+    const formatNumber = (value, digits) => Number(value).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: digits });
+    const tickerGrid = document.getElementById("ticker-grid");
+    const statusNode = document.getElementById("market-status");
+    const statusTextNode = document.getElementById("market-status-text");
+    const errorNode = document.getElementById("market-error");
+
+    function setStatus(kind, text) {
+      statusNode.classList.toggle("is-error", kind === "error");
+      statusTextNode.textContent = text;
+    }
+
+    function renderErro() {
+      tickerGrid.innerHTML = `
+        <article class="ticker-card">
+          <div class="ticker-pair">Painel indisponível</div>
+          <div class="ticker-price">--</div>
+          <div class="ticker-meta">Aguardando nova tentativa automática.</div>
+        </article>
+      `;
+    }
+
+    async function carregarCotacoes() {
+      const pares = ativos.map(([par]) => par).join(",");
+      try {
+        setStatus("loading", "Atualizando cotações...");
+        const resposta = await fetch(`https://economia.awesomeapi.com.br/json/last/${pares}`, { cache: "no-store" });
+        if (!resposta.ok) {
+          throw new Error(`HTTP ${resposta.status}`);
+        }
+
+        const json = await resposta.json();
+        tickerGrid.innerHTML = ativos.map(([par, nome]) => {
+          const chave = par.replace("-", "");
+          const item = json[chave];
+          if (!item || !item.bid) {
+            return `
+              <article class="ticker-card">
+                <div class="ticker-pair">${nome} <span class="muted">(${par})</span></div>
+                <div class="ticker-price">--</div>
+                <div class="ticker-meta">Sem dados disponíveis no momento.</div>
+              </article>
+            `;
+          }
+
+          const variacao = Number(item.pctChange || 0);
+          const digits = Number(item.bid) > 1000 ? 2 : 4;
+          return `
+            <article class="ticker-card">
+              <div class="ticker-pair">${nome} <span class="muted">(${par})</span></div>
+              <div class="ticker-price">R$ ${formatNumber(item.bid, digits)}</div>
+              <div class="ticker-change ${variacao >= 0 ? "up" : "down"}">${variacao >= 0 ? "+" : ""}${variacao.toFixed(2)}%</div>
+              <div class="ticker-meta">Máx: R$ ${formatNumber(item.high || item.bid, digits)} · Mín: R$ ${formatNumber(item.low || item.bid, digits)}</div>
+            </article>
+          `;
+        }).join("");
+
+        errorNode.classList.remove("is-visible");
+        setStatus("ok", `Mercado atualizado às ${new Date().toLocaleTimeString("pt-BR")}`);
+      } catch (error) {
+        console.error("Erro ao carregar cotações:", error);
+        errorNode.classList.add("is-visible");
+        renderErro();
+        setStatus("error", "Falha ao buscar dados do mercado");
+      }
+    }
+
+    carregarCotacoes();
+    setInterval(carregarCotacoes, 30000);
+  </script>
+</body>
+</html>

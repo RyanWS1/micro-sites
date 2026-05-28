@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Seguro-Desemprego | Facilit</title>
+  <meta name="description" content="Estime o valor da parcela e a quantidade de parcelas do seguro-desemprego com base nas faixas atuais da Facilit." />
+  <link rel="stylesheet" href="/shared/theme.css?v=3" />
+</head>
+<body class="theme-seguro-desemprego">
+  <!--#include virtual="/shared/header.html" -->
+  <div class="page-layout">
+    <aside class="page-rail page-rail--left" aria-label="Publicidade lateral esquerda">
+      <div class="page-rail__inner">
+        <div class="ad-slot ad-slot--sidebar">AdSense lateral esquerda</div>
+      </div>
+    </aside>
+
+    <div class="page-center">
+      <div class="page-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Início</a> / <a href="/seguro-desemprego/">Seguro-Desemprego</a>
+        </nav>
+
+    <section class="hero">
+      <div class="hero-badge">Benefício</div>
+      <h1>Calculadora de Seguro-Desemprego</h1>
+      <p>Informe a média salarial e o histórico da solicitação para estimar parcela, total provável e número de parcelas.</p>
+    </section>
+
+        <main class="page-main">
+          <section class="card">
+        <h2 class="card-title">Dados da solicitação</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="sd-media">Média dos 3 últimos salários (R$)</label>
+            <input id="sd-media" type="number" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="sd-meses">Meses trabalhados</label>
+            <input id="sd-meses" type="number" min="0" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="sd-pedido">Número da solicitação</label>
+            <select id="sd-pedido">
+              <option value="1">Primeira solicitação</option>
+              <option value="2">Segunda solicitação</option>
+              <option value="3">Terceira ou mais</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sd-teto">Salário mínimo usado como piso (R$)</label>
+            <input id="sd-teto" type="number" min="0" step="0.01" value="1621" />
+            <span class="field-hint">Ajustável para o ano de publicação que você decidir usar.</span>
+          </div>
+        </div>
+      </section>
+
+      <button class="cta" type="button" onclick="calcularSeguro()">Calcular seguro-desemprego</button>
+
+      <div class="ad-slot">Espaço para AdSense entre formulário e resultado</div>
+
+      <section id="sd-resultado" class="result" aria-live="polite">
+        <div class="result-head">
+          <h2>Estimativa do benefício</h2>
+          <div id="sd-total" class="result-total">R$ 0,00</div>
+        </div>
+        <div class="result-body">
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-label">Valor da parcela</div>
+              <div id="sd-parcela" class="summary-value">R$ 0,00</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Quantidade de parcelas</div>
+              <div id="sd-qtd" class="summary-value">0</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Total estimado</div>
+              <div id="sd-total-resumo" class="summary-value">R$ 0,00</div>
+            </div>
+          </div>
+
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Base</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody id="sd-body"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">Total estimado do benefício</td>
+                <td id="sd-total-tab" class="money">R$ 0,00</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="info-note">
+            Esta página usa a fórmula oficial por faixas e permite ajustar o piso para o ano de publicação. A análise definitiva depende do requerimento aceito pelo sistema do MTE.
+          </div>
+        </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <aside class="page-rail page-rail--right" aria-label="Publicidade lateral direita">
+      <div class="page-rail__inner">
+        <div class="ad-slot ad-slot--sidebar">AdSense lateral direita</div>
+      </div>
+    </aside>
+  </div>
+  <!--#include virtual="/shared/footer.html" -->
+  <script>
+    const fmtMoeda = (value) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function quantidadeParcelas(meses, pedido) {
+      if (pedido === 1) {
+        if (meses >= 24) return 5;
+        if (meses >= 12) return 4;
+        return 0;
+      }
+      if (pedido === 2) {
+        if (meses >= 24) return 5;
+        if (meses >= 12) return 4;
+        if (meses >= 9) return 3;
+        return 0;
+      }
+      if (meses >= 24) return 5;
+      if (meses >= 12) return 4;
+      if (meses >= 6) return 3;
+      return 0;
+    }
+
+    function calcularParcela(media, piso) {
+      const faixa1 = 2222.17;
+      const faixa2 = 3703.99;
+      const teto = 2518.65;
+
+      let parcela;
+      if (media <= faixa1) {
+        parcela = media * 0.8;
+      } else if (media <= faixa2) {
+        parcela = 1820.67 + (media - faixa1) * 0.5;
+      } else {
+        parcela = teto;
+      }
+      return Math.max(parcela, piso);
+    }
+
+    function calcularSeguro() {
+      const media = Number(document.getElementById("sd-media").value || 0);
+      const meses = Number(document.getElementById("sd-meses").value || 0);
+      const pedido = Number(document.getElementById("sd-pedido").value || 1);
+      const piso = Number(document.getElementById("sd-teto").value || 1621);
+
+      if (!media || !meses) {
+        alert("Preencha a média salarial e os meses trabalhados.");
+        return;
+      }
+
+      const parcelas = quantidadeParcelas(meses, pedido);
+      if (!parcelas) {
+        alert("Com os dados informados, não há parcelas mínimas para a solicitação selecionada.");
+        return;
+      }
+
+      const parcela = calcularParcela(media, piso);
+      const total = parcela * parcelas;
+
+      const linhas = [
+        ["Média salarial", "Últimos 3 salários", media],
+        ["Parcela estimada", "Faixas oficiais do benefício", parcela],
+        ["Quantidade de parcelas", `${parcelas} parcela(s)`, parcelas],
+        ["Total provável", "Parcela x quantidade", total]
+      ];
+
+      document.getElementById("sd-body").innerHTML = linhas.map(([nome, base, valor]) => `
+        <tr>
+          <td>${nome}</td>
+          <td class="muted">${base}</td>
+          <td class="money">${typeof valor === "number" && nome !== "Quantidade de parcelas" ? fmtMoeda(valor) : valor}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("sd-parcela").textContent = fmtMoeda(parcela);
+      document.getElementById("sd-qtd").textContent = String(parcelas);
+      document.getElementById("sd-total-resumo").textContent = fmtMoeda(total);
+      document.getElementById("sd-total").textContent = fmtMoeda(total);
+      document.getElementById("sd-total-tab").textContent = fmtMoeda(total);
+
+      const result = document.getElementById("sd-resultado");
+      result.classList.add("is-visible");
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  </script>
+</body>
+</html>

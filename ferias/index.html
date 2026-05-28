@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Férias | Facilit</title>
+  <meta name="description" content="Calcule férias integrais ou proporcionais, adicional de 1/3, abono pecuniário e desconto estimado de INSS." />
+  <link rel="stylesheet" href="/shared/theme.css?v=3" />
+</head>
+<body class="theme-ferias">
+  <!--#include virtual="/shared/header.html" -->
+  <div class="page-layout">
+    <aside class="page-rail page-rail--left" aria-label="Publicidade lateral esquerda">
+      <div class="page-rail__inner">
+        <div class="ad-slot ad-slot--sidebar">AdSense lateral esquerda</div>
+      </div>
+    </aside>
+
+    <div class="page-center">
+      <div class="page-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Início</a> / <a href="/ferias/">Férias</a>
+        </nav>
+
+    <section class="hero">
+      <div class="hero-badge">Descanso</div>
+      <h1>Calculadora de Férias</h1>
+      <p>Simule férias integrais ou proporcionais com adicional constitucional, venda de 10 dias e desconto estimado de INSS.</p>
+    </section>
+
+        <main class="page-main">
+          <section class="card">
+        <h2 class="card-title">Dados da simulação</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ferias-salario">Salário base (R$)</label>
+            <input id="ferias-salario" type="number" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="ferias-avos">Avos de férias</label>
+            <select id="ferias-avos">
+              <option value="12">12/12 - período integral</option>
+              <option value="11">11/12</option>
+              <option value="10">10/12</option>
+              <option value="9">9/12</option>
+              <option value="8">8/12</option>
+              <option value="7">7/12</option>
+              <option value="6">6/12</option>
+              <option value="5">5/12</option>
+              <option value="4">4/12</option>
+              <option value="3">3/12</option>
+              <option value="2">2/12</option>
+              <option value="1">1/12</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ferias-abono">Abono pecuniário</label>
+            <select id="ferias-abono">
+              <option value="nao">Não vender 10 dias</option>
+              <option value="sim">Vender 10 dias</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ferias-adiantamento">Adiantar 1ª parcela do 13º</label>
+            <select id="ferias-adiantamento">
+              <option value="nao">Não</option>
+              <option value="sim">Sim</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <button class="cta" type="button" onclick="calcularFerias()">Calcular férias</button>
+
+      <div class="ad-slot">Espaço para AdSense entre formulário e resultado</div>
+
+      <section id="ferias-resultado" class="result" aria-live="polite">
+        <div class="result-head">
+          <h2>Resumo das férias</h2>
+          <div id="ferias-total" class="result-total">R$ 0,00</div>
+        </div>
+        <div class="result-body">
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-label">Remuneração base</div>
+              <div id="ferias-base" class="summary-value">R$ 0,00</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">1/3 constitucional</div>
+              <div id="ferias-terco" class="summary-value">R$ 0,00</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Abono pecuniário</div>
+              <div id="ferias-abono-val" class="summary-value">R$ 0,00</div>
+            </div>
+          </div>
+
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Componente</th>
+                <th>Base</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody id="ferias-body"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">Líquido estimado</td>
+                <td id="ferias-total-tab" class="money">R$ 0,00</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="info-note">
+            O cálculo é estimativo. Incidências de IR, médias variáveis, adicionais e política interna da empresa podem alterar o valor final pago.
+          </div>
+        </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <aside class="page-rail page-rail--right" aria-label="Publicidade lateral direita">
+      <div class="page-rail__inner">
+        <div class="ad-slot ad-slot--sidebar">AdSense lateral direita</div>
+      </div>
+    </aside>
+  </div>
+  <!--#include virtual="/shared/footer.html" -->
+  <script>
+    const moneyFmt = (value) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function descontoInssFerias(valor) {
+      if (valor <= 1518) return valor * 0.075;
+      if (valor <= 2793.88) return 113.85 + (valor - 1518) * 0.09;
+      if (valor <= 4190.83) return 228.68 + (valor - 2793.88) * 0.12;
+      return 396.31 + (valor - 4190.83) * 0.14;
+    }
+
+    function calcularFerias() {
+      const salario = Number(document.getElementById("ferias-salario").value || 0);
+      const avos = Number(document.getElementById("ferias-avos").value || 12);
+      const vender = document.getElementById("ferias-abono").value === "sim";
+      const adiantarDecimo = document.getElementById("ferias-adiantamento").value === "sim";
+
+      if (!salario) {
+        alert("Informe o salário base.");
+        return;
+      }
+
+      const base = (salario / 12) * avos;
+      const terco = base / 3;
+      const abono = vender ? (salario / 3) : 0;
+      const tercoAbono = vender ? abono / 3 : 0;
+      const adiantamento = adiantarDecimo ? salario / 2 : 0;
+      const brutoFerias = base + terco + abono + tercoAbono + adiantamento;
+      const inss = descontoInssFerias(base + terco);
+      const liquido = brutoFerias - inss;
+
+      const linhas = [
+        ["Remuneração de férias", `${avos}/12 avos`, base],
+        ["1/3 constitucional", "Obrigatório", terco],
+        ["Abono pecuniário", vender ? "Venda de 10 dias" : "Não aplicado", abono + tercoAbono],
+        ["Adiantamento da 1ª parcela do 13º", adiantarDecimo ? "Solicitado junto das férias" : "Não aplicado", adiantamento],
+        ["Desconto estimado de INSS", "Sobre férias remuneradas", -inss]
+      ].filter((item) => item[2] !== 0);
+
+      document.getElementById("ferias-body").innerHTML = linhas.map(([nome, baseTexto, valor]) => `
+        <tr>
+          <td>${nome}</td>
+          <td class="muted">${baseTexto}</td>
+          <td class="money ${valor < 0 ? "negative" : ""}">${moneyFmt(valor)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("ferias-base").textContent = moneyFmt(base);
+      document.getElementById("ferias-terco").textContent = moneyFmt(terco);
+      document.getElementById("ferias-abono-val").textContent = moneyFmt(abono + tercoAbono);
+      document.getElementById("ferias-total").textContent = moneyFmt(liquido);
+      document.getElementById("ferias-total-tab").textContent = moneyFmt(liquido);
+
+      const result = document.getElementById("ferias-resultado");
+      result.classList.add("is-visible");
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de 13º Proporcional | Facilit</title>
+  <meta name="description" content="Calcule 13º proporcional, avos, adiantamento e desconto estimado de INSS em um layout padronizado da Facilit." />
+  <link rel="stylesheet" href="/shared/theme.css?v=2" />
+</head>
+<body class="theme-decimo">
+  <!--#include virtual="/shared/header.html" -->
+  <div class="page-layout">
+    <aside class="page-rail page-rail--left" aria-label="Publicidade lateral esquerda">
+      <div class="page-rail__inner">
+        <div class="ad-slot ad-slot--sidebar">AdSense lateral esquerda</div>
+      </div>
+    </aside>
+
+    <div class="page-center">
+      <div class="page-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Início</a> / <a href="/13-proporcional/">13º Proporcional</a>
+        </nav>
+
+    <section class="hero">
+      <div class="hero-badge">13º</div>
+      <h1>Calculadora de 13º Proporcional</h1>
+      <p>Estime o valor do 13º com base no salário, nos avos acumulados e no eventual adiantamento recebido.</p>
+    </section>
+
+        <main class="page-main">
+          <section class="card">
+        <h2 class="card-title">Dados da simulação</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="decimo-salario">Salário base (R$)</label>
+            <input id="decimo-salario" type="number" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="decimo-avos">Avos acumulados</label>
+            <select id="decimo-avos">
+              <option value="12">12/12</option>
+              <option value="11">11/12</option>
+              <option value="10">10/12</option>
+              <option value="9">9/12</option>
+              <option value="8">8/12</option>
+              <option value="7">7/12</option>
+              <option value="6">6/12</option>
+              <option value="5">5/12</option>
+              <option value="4">4/12</option>
+              <option value="3">3/12</option>
+              <option value="2">2/12</option>
+              <option value="1">1/12</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="decimo-adiantado">Adiantamento já recebido (R$)</label>
+            <input id="decimo-adiantado" type="number" min="0" step="0.01" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="decimo-desconto">Aplicar desconto estimado de INSS</label>
+            <select id="decimo-desconto">
+              <option value="sim">Sim</option>
+              <option value="nao">Não</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <button class="cta" type="button" onclick="calcularDecimo()">Calcular 13º proporcional</button>
+
+      <div class="ad-slot">Espaço para AdSense entre formulário e resultado</div>
+
+      <section id="decimo-resultado" class="result" aria-live="polite">
+        <div class="result-head">
+          <h2>Resumo do 13º</h2>
+          <div id="decimo-total" class="result-total">R$ 0,00</div>
+        </div>
+        <div class="result-body">
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-label">Valor bruto</div>
+              <div id="decimo-bruto" class="summary-value">R$ 0,00</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">INSS estimado</div>
+              <div id="decimo-inss" class="summary-value">R$ 0,00</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Saldo a receber</div>
+              <div id="decimo-saldo" class="summary-value">R$ 0,00</div>
+            </div>
+          </div>
+
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Componente</th>
+                <th>Base</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody id="decimo-body"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">Saldo estimado</td>
+                <td id="decimo-total-tab" class="money">R$ 0,00</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="info-note">
+            O IR não foi incluído nesta versão. Se você quiser, no próximo passo eu posso acrescentar retenção de IRRF sobre o 13º com a mesma identidade visual.
+          </div>
+        </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <aside class="page-rail page-rail--right" aria-label="Publicidade lateral direita">
+      <div class="page-rail__inner">
+        <div class="ad-slot ad-slot--sidebar">AdSense lateral direita</div>
+      </div>
+    </aside>
+  </div>
+  <!--#include virtual="/shared/footer.html" -->
+  <script>
+    const currency = (value) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function descontoInss13(valor) {
+      if (valor <= 1518) return valor * 0.075;
+      if (valor <= 2793.88) return 113.85 + (valor - 1518) * 0.09;
+      if (valor <= 4190.83) return 228.68 + (valor - 2793.88) * 0.12;
+      return 396.31 + (valor - 4190.83) * 0.14;
+    }
+
+    function calcularDecimo() {
+      const salario = Number(document.getElementById("decimo-salario").value || 0);
+      const avos = Number(document.getElementById("decimo-avos").value || 12);
+      const adiantado = Number(document.getElementById("decimo-adiantado").value || 0);
+      const aplicarInss = document.getElementById("decimo-desconto").value === "sim";
+
+      if (!salario) {
+        alert("Informe o salário base.");
+        return;
+      }
+
+      const bruto = (salario / 12) * avos;
+      const inss = aplicarInss ? descontoInss13(bruto) : 0;
+      const saldo = bruto - inss - adiantado;
+
+      const linhas = [
+        ["13º proporcional bruto", `${avos}/12 avos`, bruto],
+        ["Adiantamento anterior", "Parcela já paga", -adiantado],
+        ["INSS estimado", aplicarInss ? "Aplicado sobre o 13º" : "Não aplicado", -inss]
+      ].filter((item) => item[2] !== 0);
+
+      document.getElementById("decimo-body").innerHTML = linhas.map(([nome, base, valor]) => `
+        <tr>
+          <td>${nome}</td>
+          <td class="muted">${base}</td>
+          <td class="money ${valor < 0 ? "negative" : ""}">${currency(valor)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("decimo-bruto").textContent = currency(bruto);
+      document.getElementById("decimo-inss").textContent = currency(inss);
+      document.getElementById("decimo-saldo").textContent = currency(saldo);
+      document.getElementById("decimo-total").textContent = currency(saldo);
+      document.getElementById("decimo-total-tab").textContent = currency(saldo);
+
+      const result = document.getElementById("decimo-resultado");
+      result.classList.add("is-visible");
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  </script>
+</body>
+</html>

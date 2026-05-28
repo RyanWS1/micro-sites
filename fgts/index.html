@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de FGTS | Facilit</title>
+  <meta name="description" content="Simule saldo de FGTS, depósitos, multa rescisória e saque-aniversário em um layout padronizado da Facilit." />
+  <link rel="stylesheet" href="/shared/theme.css?v=3" />
+</head>
+<body class="theme-fgts">
+  <!--#include virtual="/shared/header.html" -->
+  <div class="page-layout">
+    <aside class="page-rail page-rail--left" aria-label="Publicidade lateral esquerda">
+      <div class="page-rail__inner">
+        <div class="ad-slot ad-slot--sidebar">AdSense lateral esquerda</div>
+      </div>
+    </aside>
+
+    <div class="page-center">
+      <div class="page-shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Início</a> / <a href="/fgts/">FGTS</a>
+        </nav>
+
+    <section class="hero">
+      <div class="hero-badge">FGTS</div>
+      <h1>Calculadora de FGTS</h1>
+      <p>Veja o depósito mensal, estime o saldo acumulado e confira a multa de rescisão para cada cenário.</p>
+    </section>
+
+        <main class="page-main">
+          <section class="card">
+        <h2 class="card-title">Dados para simulação</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fgts-salario">Salário bruto (R$)</label>
+            <input id="fgts-salario" type="number" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="fgts-meses">Meses trabalhados</label>
+            <input id="fgts-meses" type="number" min="1" step="1" />
+          </div>
+          <div class="form-group">
+            <label for="fgts-aliquota">Alíquota mensal</label>
+            <select id="fgts-aliquota">
+              <option value="0.08">8% CLT</option>
+              <option value="0.02">2% Aprendiz</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fgts-saldo-atual">Saldo informado na Caixa (opcional)</label>
+            <input id="fgts-saldo-atual" type="number" min="0" step="0.01" />
+            <span class="field-hint">Se vazio, a calculadora usa apenas a projeção.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title">Cenário de desligamento</h2>
+        <div class="choice-row">
+          <label class="choice-pill"><input type="radio" name="fgts-tipo" value="sem-justa-causa" checked />Sem justa causa</label>
+          <label class="choice-pill"><input type="radio" name="fgts-tipo" value="acordo" />Acordo mútuo</label>
+          <label class="choice-pill"><input type="radio" name="fgts-tipo" value="pedido" />Pedido de demissão</label>
+          <label class="choice-pill"><input type="radio" name="fgts-tipo" value="justa-causa" />Justa causa</label>
+        </div>
+      </section>
+
+      <button class="cta" type="button" onclick="calcularFgts()">Calcular FGTS</button>
+
+      <div class="ad-slot">Espaço para AdSense entre formulário e resultado</div>
+
+      <section id="fgts-resultado" class="result" aria-live="polite">
+        <div class="result-head">
+          <h2>Resumo do fundo</h2>
+          <div id="fgts-total" class="result-total">R$ 0,00</div>
+        </div>
+        <div class="result-body">
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-label">Depósito mensal</div>
+              <div id="fgts-deposito" class="summary-value">R$ 0,00</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Multa rescisória</div>
+              <div id="fgts-multa" class="summary-value">R$ 0,00</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Saque-aniversário</div>
+              <div id="fgts-aniversario" class="summary-value">R$ 0,00</div>
+            </div>
+          </div>
+
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Componente</th>
+                <th>Base</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody id="fgts-body"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">Saldo considerado</td>
+                <td id="fgts-total-tab" class="money">R$ 0,00</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="info-note">
+            Estimativa simplificada. O saldo real pode variar por juros, depósitos em atraso, saque-aniversário ou movimentações anteriores.
+          </div>
+        </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <aside class="page-rail page-rail--right" aria-label="Publicidade lateral direita">
+      <div class="page-rail__inner">
+        <div class="ad-slot ad-slot--sidebar">AdSense lateral direita</div>
+      </div>
+    </aside>
+  </div>
+  <!--#include virtual="/shared/footer.html" -->
+  <script>
+    const brl = (value) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function saqueAniversario(saldo) {
+      if (saldo <= 500) return saldo * 0.5;
+      if (saldo <= 1000) return saldo * 0.4 + 50;
+      if (saldo <= 5000) return saldo * 0.3 + 150;
+      if (saldo <= 10000) return saldo * 0.2 + 650;
+      if (saldo <= 15000) return saldo * 0.15 + 1150;
+      if (saldo <= 20000) return saldo * 0.1 + 1900;
+      return saldo * 0.05 + 2900;
+    }
+
+    function calcularFgts() {
+      const salario = Number(document.getElementById("fgts-salario").value || 0);
+      const meses = Number(document.getElementById("fgts-meses").value || 0);
+      const aliquota = Number(document.getElementById("fgts-aliquota").value || 0.08);
+      const saldoAtual = Number(document.getElementById("fgts-saldo-atual").value || 0);
+      const tipo = document.querySelector('input[name="fgts-tipo"]:checked').value;
+
+      if (!salario || !meses) {
+        alert("Preencha salário e meses trabalhados.");
+        return;
+      }
+
+      const depositoMensal = salario * aliquota;
+      const depositos = depositoMensal * meses;
+      const rendimento = depositos * 0.035;
+      const saldoBase = saldoAtual || (depositos + rendimento);
+      const multa = tipo === "sem-justa-causa" ? saldoBase * 0.4 : tipo === "acordo" ? saldoBase * 0.2 : 0;
+      const aniversario = saqueAniversario(saldoBase);
+
+      const linhas = [
+        ["Depósitos", `${meses} meses x ${brl(depositoMensal)}`, depositos],
+        ["Rendimento estimado", "Projeção simplificada", rendimento],
+        ["Saldo considerado", saldoAtual ? "Saldo informado manualmente" : "Depósitos + rendimento", saldoBase],
+        ["Multa rescisória", "Aplicada conforme cenário", multa]
+      ];
+
+      document.getElementById("fgts-body").innerHTML = linhas.map(([nome, base, valor]) => `
+        <tr>
+          <td>${nome}</td>
+          <td class="muted">${base}</td>
+          <td class="money">${brl(valor)}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("fgts-deposito").textContent = brl(depositoMensal);
+      document.getElementById("fgts-multa").textContent = brl(multa);
+      document.getElementById("fgts-aniversario").textContent = brl(aniversario);
+      document.getElementById("fgts-total").textContent = brl(saldoBase + multa);
+      document.getElementById("fgts-total-tab").textContent = brl(saldoBase);
+
+      const result = document.getElementById("fgts-resultado");
+      result.classList.add("is-visible");
+      result.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  </script>
+</body>
+</html>
