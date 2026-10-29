@@ -1,14 +1,13 @@
 # ═══════════════════════════════════════════════
 # robots.txt — Facilit
-# https://seudominio.com.br/robots.txt
+# https://facilit.online/robots.txt
 # ═══════════════════════════════════════════════
 
 # ── Crawlers gerais ─────────────────────────────
 User-agent: *
 Allow: /
 
-# Bloqueia assets desnecessários para indexação
-Disallow: /shared/
+# Bloqueia apenas arquivos de dados internos
 Disallow: /*.json$
 
 # ── Google ──────────────────────────────────────
@@ -16,26 +15,13 @@ User-agent: Googlebot
 Allow: /
 Crawl-delay: 0
 
+User-agent: Mediapartners-Google
+Allow: /
+
 # ── Bing ────────────────────────────────────────
 User-agent: Bingbot
 Allow: /
 Crawl-delay: 1
-
-# ── Bots de AI (opcional: bloquear scraping) ────
-# Descomente as linhas abaixo para bloquear
-# modelos de IA de treinar com seu conteúdo.
-#
-# User-agent: GPTBot
-# Disallow: /
-#
-# User-agent: CCBot
-# Disallow: /
-#
-# User-agent: anthropic-ai
-# Disallow: /
-#
-# User-agent: Google-Extended
-# Disallow: /
 
 # ── Bots maliciosos conhecidos ───────────────────
 User-agent: AhrefsBot
@@ -48,7 +34,7 @@ User-agent: MJ12bot
 Disallow: /
 
 # ── Sitemap ─────────────────────────────────────
-Sitemap: https://seudominio.com.br/sitemap.xml
+Sitemap: https://facilit.online/sitemap.xml
 
 # ── Host canônico ────────────────────────────────
-Host: seudominio.com.br
+Host: facilit.online

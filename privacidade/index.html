@@ -1,28 +1,107 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Política de Privacidade — Facilit</title>
-    <meta name="robots" content="index, follow">
-    <link rel="stylesheet" href="/shared/theme.css?v=3">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidade — Facilit</title>
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="/shared/theme.css?v=3">
+  <!-- Google AdSense -->
+  
+  <!-- Anti-flicker e scripts de tema -->
+  <script data-cfasync="false">
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("facilit-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme ? savedTheme === "dark" : prefersDark) {
+          document.documentElement.classList.add("theme-dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="/shared/theme.js" defer data-cfasync="false"></script>
 </head>
 <body class="theme-legal">
+  <header class="site-header" role="banner">
+    <div class="site-header__inner">
+      <a href="/" class="site-logo">
+        Facilit<span>.online</span>
+      </a>
 
-<main style="max-width: 800px; margin: 40px auto; padding: 0 20px; color: var(--text-main);">
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="/rescisao/">Rescisão</a>
+        <a href="/fgts/">FGTS</a>
+        <a href="/inss/">INSS</a>
+        <a href="/ferias/">Férias</a>
+        <a href="/seguro-desemprego/">Seguro-Desemprego</a>
+        <a href="/13-proporcional/">13º Proporcional</a>
+        <a href="/cotacoes/">Cotações</a>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro" title="Alternar tema">
+        <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main style="max-width: 800px; margin: 40px auto; padding: 0 20px; color: var(--text-main); line-height: 1.7;">
     <h1 style="font-size: 28px; margin-bottom: 20px;">Política de Privacidade</h1>
-    <p style="margin-bottom: 16px; line-height: 1.6;">A sua privacidade é de extrema importância para nós. No Facilit, operamos sob o princípio de total transparência e segurança de dados.</p>
-    
-    <h2 style="font-size: 20px; margin: 24px 0 12px;">1. Coleta de Dados Financeiros</h2>
-    <p style="margin-bottom: 16px; line-height: 1.6;">O Facilit não coleta, armazena ou transmite a servidores externos qualquer dado financeiro ou trabalhista inserido em nossas calculadoras. Todos os cálculos matemáticos são processados localmente no seu próprio navegador (client-side).</p>
+    <p style="margin-bottom: 16px;">
+      Esta Política de Privacidade descreve como a plataforma <strong>Facilit.online</strong> trata informações e dados dos seus usuários, em total conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (LGPD — Lei Federal nº 13.709/2018)</strong> e com o <strong>Marco Civil da Internet (Lei Federal nº 12.965/2014)</strong>.
+    </p>
 
-    <h2 style="font-size: 20px; margin: 24px 0 12px;">2. Cookies e Anúncios de Terceiros</h2>
-    <p style="margin-bottom: 16px; line-height: 1.6;">Utilizamos o Google AdSense para veicular anúncios quando você visita o nosso website. O Google pode utilizar cookies (incluindo o cookie DART) para exibir anúncios baseados nas suas visitas anteriores a este e a outros sites na internet.</p>
-    <p style="margin-bottom: 16px; line-height: 1.6;">Os usuários podem optar por desativar a publicidade personalizada visitando as Configurações de anúncios do Google ou o site <a href="https://www.aboutads.info" target="_blank" style="color: var(--accent);">www.aboutads.info</a>.</p>
+    <h2 style="font-size: 20px; margin: 24px 0 12px;">1. Processamento Local e Privacidade de Dados Financeiros (Privacy by Design)</h2>
+    <p style="margin-bottom: 16px;">
+      O Facilit opera sob a arquitetura de <em>Privacy by Design</em> (privacidade desde a concepção). <strong>Nenhum dado financeiro, salarial, trabalhista ou contratual</strong> inserido nas calculadoras (como salário, datas de admissão/demissão ou saldo de FGTS) é coletado, transmitido, gravado ou armazenado em nossos servidores.
+    </p>
+    <p style="margin-bottom: 16px;">
+      Todos os cálculos matemáticos são processados <strong>exclusiva e localmente no navegador do próprio usuário</strong> (client-side execution via JavaScript). Ao fechar a página ou atualizar o navegador, esses valores deixam de existir imediatamente na memória da sua sessão.
+    </p>
 
-    <h2 style="font-size: 20px; margin: 24px 0 12px;">3. Logs de Servidor</h2>
-    <p style="margin-bottom: 16px; line-height: 1.6;">Assim como a maioria dos servidores web, registramos informações puramente estatísticas e não identificáveis, como endereço IP anônimo, tipo de navegador, provedor de internet (ISP) e carimbo de data/hora para análise de tráfego e manutenção do servidor.</p>
-</main>
+    <h2 style="font-size: 20px; margin: 24px 0 12px;">2. Cookies, Publicidade e Terceiros (Google AdSense)</h2>
+    <p style="margin-bottom: 16px;">
+      Para manter a gratuidade de todas as ferramentas para a população, veiculamos anúncios disponibilizados pelo <strong>Google AdSense</strong>.
+    </p>
+    <p style="margin-bottom: 16px;">
+      O Google e empresas parceiras utilizam cookies (incluindo identificadores anônimos) para veicular anúncios com base nas visitas anteriores do usuário a este ou a outros sites na internet. Você pode optar por desativar o uso de cookies de publicidade personalizada visitando as <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Configurações de Anúncios do Google</a> ou a plataforma de recusa <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">aboutads.info</a>.
+    </p>
+    <p style="margin-bottom: 16px;">
+      O usuário também pode, a qualquer momento, configurar seu navegador para bloquear ou alertar sobre o envio de cookies.
+    </p>
 
+    <h2 style="font-size: 20px; margin: 24px 0 12px;">3. Logs Técnicos de Conexão e Segurança</h2>
+    <p style="margin-bottom: 16px;">
+      Em estrito cumprimento ao artigo 15 do Marco Civil da Internet (Lei nº 12.965/2014), os servidores de entrega de conteúdo (CDN) mantêm registros automáticos de conexão (endereço IP de origem, data, hora e cabeçalhos de requisição) com finalidade exclusiva de segurança da rede, mitigação de fraudes e prevenção de ataques cibernéticos.
+    </p>
+
+    <h2 style="font-size: 20px; margin: 24px 0 12px;">4. Direitos do Titular de Dados (Art. 18 da LGPD)</h2>
+    <p style="margin-bottom: 16px;">
+      Em conformidade com o artigo 18 da Lei Federal nº 13.709/2018, qualquer titular de dados pode exercer seus direitos (confirmação da existência de tratamento, acesso, correção, eliminação de dados pessoais desnecessários e revogação de consentimento). Como não mantemos cadastro ou banco de dados de usuários das calculadoras, não há armazenamento permanente de dados pessoais identificáveis.
+    </p>
+
+    <h2 style="font-size: 20px; margin: 24px 0 12px;">5. Contato e Encarregado pelo Tratamento de Dados (DPO)</h2>
+    <p style="margin-bottom: 16px;">
+      Para quaisquer esclarecimentos sobre esta Política de Privacidade ou para solicitações relativas ao tratamento de dados, o usuário pode entrar em contato diretamente com o responsável pela plataforma pelo e-mail: 
+      <a href="mailto:contato@facilit.online" style="color: var(--accent); font-weight: 600;">contato@facilit.online</a>.
+    </p>
+
+    <p style="margin-top: 28px; font-size: 13px; color: var(--text-muted);">
+      Última atualização: Outubro de 2026.
+    </p>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>
+      © 2026 Facilit.online · Ferramentas online gratuitas ·
+      <a href="/privacidade/">Privacidade</a> ·
+      <a href="/contato/">Contato</a> ·
+      <a href="/avisos-legais/">Aviso Legal</a>
+    </p>
+    <p style="margin-top:6px; font-size:12px;">
+      As informações desta página têm caráter informativo e não substituem orientação jurídica, contábil ou financeira profissional.
+    </p>
+  </footer>
 </body>
 </html>

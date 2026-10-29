@@ -1,20 +1,3 @@
-<script>
-  (function () {
-    var storageKey = "facilit-theme";
-    try {
-      var savedTheme = localStorage.getItem(storageKey);
-      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      var shouldUseDark = savedTheme ? savedTheme === "dark" : prefersDark;
-      if (shouldUseDark) {
-        document.body.classList.add("theme-dark");
-      }
-      document.body.setAttribute("data-theme-ready", "true");
-    } catch (error) {
-      document.body.setAttribute("data-theme-ready", "true");
-    }
-  })();
-</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9126714118654533" crossorigin="anonymous"></script>
 <header class="site-header" role="banner">
   <div class="site-header__inner">
     <a href="/" class="site-logo">
@@ -37,27 +20,3 @@
     </button>
   </div>
 </header>
-<script>
-  (function () {
-    var storageKey = "facilit-theme";
-    var toggleButton = document.querySelector(".theme-toggle");
-    if (!toggleButton) return;
-
-    function syncToggleState() {
-      var dark = document.body.classList.contains("theme-dark");
-      toggleButton.setAttribute("aria-pressed", dark ? "true" : "false");
-      toggleButton.setAttribute("title", dark ? "Ativar tema claro" : "Ativar tema escuro");
-    }
-
-    toggleButton.addEventListener("click", function () {
-      var isDark = document.body.classList.toggle("theme-dark");
-      try {
-        localStorage.setItem(storageKey, isDark ? "dark" : "light");
-      } catch (error) {
-      }
-      syncToggleState();
-    });
-
-    syncToggleState();
-  })();
-</script>

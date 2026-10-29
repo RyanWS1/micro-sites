@@ -1,26 +1,109 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aviso Legal e Termos de Uso — Facilit</title>
-    <meta name="robots" content="index, follow">
-    <link rel="stylesheet" href="/shared/theme.css?v=3">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aviso Legal e Termos de Uso — Facilit</title>
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="/shared/theme.css?v=3">
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9126714118654533" crossorigin="anonymous" data-cfasync="false"></script>
+  <!-- Anti-flicker e scripts de tema -->
+  <script data-cfasync="false">
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("facilit-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme ? savedTheme === "dark" : prefersDark) {
+          document.documentElement.classList.add("theme-dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="/shared/theme.js" defer data-cfasync="false"></script>
 </head>
 <body class="theme-legal">
+  <header class="site-header" role="banner">
+    <div class="site-header__inner">
+      <a href="/" class="site-logo">
+        Facilit<span>.online</span>
+      </a>
 
-<main style="max-width: 800px; margin: 40px auto; padding: 0 20px; color: var(--text-main);">
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="/rescisao/">Rescisão</a>
+        <a href="/fgts/">FGTS</a>
+        <a href="/inss/">INSS</a>
+        <a href="/ferias/">Férias</a>
+        <a href="/seguro-desemprego/">Seguro-Desemprego</a>
+        <a href="/13-proporcional/">13º Proporcional</a>
+        <a href="/cotacoes/">Cotações</a>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro" title="Alternar tema">
+        <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main style="max-width: 800px; margin: 40px auto; padding: 0 20px; color: var(--text-main); line-height: 1.7;">
     <h1 style="font-size: 28px; margin-bottom: 20px;">Aviso Legal e Termos de Uso</h1>
-    
-    <h2 style="font-size: 20px; margin: 24px 0 12px;">1. Natureza das Informações</h2>
-    <p style="margin-bottom: 16px; line-height: 1.6;">Todas as ferramentas e calculadoras disponibilizadas no Facilit são simulações matemáticas baseadas na legislação vigente. Elas possuem caráter exclusivamente informativo e educativo.</p>
-    
-    <h2 style="font-size: 20px; margin: 24px 0 12px;">2. Isenção de Responsabilidade</h2>
-    <p style="margin-bottom: 16px; line-height: 1.6;">Os resultados gerados não constituem parecer contábil, jurídico, trabalhista ou assessoria financeira oficial. O Facilit não se responsabiliza por decisões tomadas com base nas informações geradas por estas ferramentas. Para homologações, rescisões oficiais ou cálculos complexos, recomendamos a consulta a um profissional qualificado (contador, advogado trabalhista ou o setor de Recursos Humanos de sua empresa).</p>
+    <p style="margin-bottom: 16px;">
+      Ao acessar e utilizar a plataforma <strong>Facilit.online</strong>, você concorda expressamente com os termos, condições e limitações de responsabilidade descritos a seguir. Caso discorde de qualquer disposição, solicitamos que não utilize as ferramentas disponíveis.
+    </p>
 
-    <h2 style="font-size: 20px; margin: 24px 0 12px;">3. Precisão dos Dados</h2>
-    <p style="margin-bottom: 16px; line-height: 1.6;">Embora façamos esforços constantes para manter todas as tabelas fiscais (INSS, IR, Salário Mínimo) atualizadas, não garantimos a ausência total de erros ou divergências em relação aos cálculos do governo ou de sindicatos específicos.</p>
-</main>
+    <h2 style="font-size: 20px; margin: 24px 0 12px;">1. Natureza Exclusivamente Simulativa e Educativa</h2>
+    <p style="margin-bottom: 16px;">
+      Todas as calculadoras e simuladores disponibilizados no Facilit (Rescisão CLT, FGTS, INSS/IRRF, Férias, Seguro-Desemprego, 13º Proporcional e Cotações) são <strong>instrumentos matemáticos automatizados de caráter estritamente educativo, informativo e de simulação preliminar</strong>.
+    </p>
+    <p style="margin-bottom: 16px;">
+      Os cálculos seguem regras matemáticas padronizadas pela legislação federal (Consolidação das Leis do Trabalho — CLT, decretos previdenciários e tabelas fiscais vigentes), mas <strong>não consideram</strong> particularidades como: convenções coletivas de sindicatos, acordos individuais de trabalho, horas extras habituais, adicionais de periculosidade/insalubridade, comissões variáveis, deduções de pensão alimentícia judicial, faltas injustificadas ou particularidades do Termo de Rescisão do Contrato de Trabalho (TRCT).
+    </p>
 
+    <h2 style="font-size: 20px; margin: 24px 0 12px;">2. Não Prestação de Consultoria Jurídica, Contábil ou Financeira</h2>
+    <p style="margin-bottom: 16px;">
+      O Facilit.online <strong>não é um escritório de advocacia, nem uma empresa de contabilidade, nem uma instituição financeira ou consultoria de investimentos</strong>:
+    </p>
+    <ul style="margin-bottom: 16px; padding-left: 24px;">
+      <li style="margin-bottom: 8px;"><strong>Esfera Trabalhista e Contábil:</strong> Os resultados gerados não possuem fé pública nem validade como homologação rescisória oficial. Para homologações oficiais, cálculos judiciais ou liquidações contratuais, consulte formalmente o setor de Recursos Humanos de sua empresa, um contador habilitado perante o Conselho Regional de Contabilidade (CRC) ou um advogado inscrito na Ordem dos Advogados do Brasil (OAB).</li>
+      <li style="margin-bottom: 8px;"><strong>Esfera Financeira e de Investimentos (CVM):</strong> As cotações de moedas e criptoativos são dados públicos capturados de APIs de mercado e <strong>não constituem</strong> relatório de análise, recomendação de compra, venda ou alocação financeira (nos termos da Resolução CVM nº 19/2021 e da Lei nº 6.385/1976). O usuário é o único responsável por suas decisões financeiras.</li>
+    </ul>
+
+    <h2 style="font-size: 20px; margin: 24px 0 12px;">3. Isenção e Limitação de Responsabilidade Civil</h2>
+    <p style="margin-bottom: 16px;">
+      O Facilit.online emprega esforços razoáveis para manter todas as tabelas (teto do INSS, alíquotas do IRRF, salário mínimo nacional e faixas de seguro-desemprego) atualizadas conforme publicações do Diário Oficial da União. Contudo, <strong>não nos responsabilizamos por:</strong>
+    </p>
+    <ul style="margin-bottom: 16px; padding-left: 24px;">
+      <li style="margin-bottom: 8px;">Divergências de centavos decorrentes de critérios distintos de arredondamento adotados por sistemas de folha de pagamento patronais;</li>
+      <li style="margin-bottom: 8px;">Decisões pessoais, judiciais, demissionais ou patrimoniais tomadas com base nas estimativas geradas pelo site;</li>
+      <li style="margin-bottom: 8px;">Interrupções temporárias de serviço decorrentes de manutenções técnicas, falhas de conectividade ou indisponibilidade de APIs de terceiros (Código Civil, art. 393).</li>
+    </ul>
+
+    <h2 style="font-size: 20px; margin: 24px 0 12px;">4. Propriedade Intelectual e Uso Autorizado</h2>
+    <p style="margin-bottom: 16px;">
+      Todo o conteúdo, layout, logotipos, código-fonte e elementos visuais da plataforma são protegidos pela legislação de direitos autorais e propriedade intelectual (Leis Federais nº 9.609/1998 e 9.610/1998). É terminantemente proibida a extração automatizada não autorizada (web scraping massivo), clonagem ou reprodução para fins de engenharia reversa predatória.
+    </p>
+
+    <h2 style="font-size: 20px; margin: 24px 0 12px;">5. Legislação Aplicável e Foro</h2>
+    <p style="margin-bottom: 16px;">
+      Estes Termos são regidos e interpretados de acordo com a legislação da República Federativa do Brasil.
+    </p>
+
+    <p style="margin-top: 28px; font-size: 13px; color: var(--text-muted);">
+      Última atualização: Outubro de 2026.
+    </p>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>
+      © 2026 Facilit.online · Ferramentas online gratuitas ·
+      <a href="/privacidade/">Privacidade</a> ·
+      <a href="/contato/">Contato</a> ·
+      <a href="/avisos-legais/">Aviso Legal</a>
+    </p>
+    <p style="margin-top:6px; font-size:12px;">
+      As informações desta página têm caráter informativo e não substituem orientação jurídica, contábil ou financeira profissional.
+    </p>
+  </footer>
 </body>
 </html>

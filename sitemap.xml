@@ -4,102 +4,110 @@
 
   <!-- ═══════════════════════════════════════════
        SITEMAP — Facilit
-       Atualize <lastmod> sempre que publicar
-       uma nova versão de cada página.
   ═══════════════════════════════════════════ -->
 
   <!-- HOME -->
   <url>
-    <loc>https://seudominio.com.br/</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://facilit.online/</loc>
+    <lastmod>2026-10-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <!-- CALCULADORA DE RESCISÃO CLT -->
   <url>
-    <loc>https://seudominio.com.br/rescisao/</loc>
-    <lastmod>2026-05-20</lastmod>
+    <loc>https://facilit.online/rescisao/</loc>
+    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR"
-                href="https://seudominio.com.br/rescisao/" />
+                href="https://facilit.online/rescisao/" />
   </url>
 
   <!-- PAINEL DE COTAÇÕES EM TEMPO REAL -->
   <url>
-    <loc>https://seudominio.com.br/cotacoes/</loc>
-    <lastmod>2026-05-20</lastmod>
+    <loc>https://facilit.online/cotacoes/</loc>
+    <lastmod>2026-10-28</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR"
-                href="https://seudominio.com.br/cotacoes/" />
+                href="https://facilit.online/cotacoes/" />
   </url>
 
   <!-- CALCULADORA DE FGTS -->
   <url>
-    <loc>https://seudominio.com.br/fgts/</loc>
-    <lastmod>2026-05-20</lastmod>
+    <loc>https://facilit.online/fgts/</loc>
+    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR"
-                href="https://seudominio.com.br/fgts/" />
+                href="https://facilit.online/fgts/" />
   </url>
 
   <!-- SIMULADOR INSS E IMPOSTO DE RENDA -->
   <url>
-    <loc>https://seudominio.com.br/inss/</loc>
-    <lastmod>2026-05-20</lastmod>
+    <loc>https://facilit.online/inss/</loc>
+    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR"
-                href="https://seudominio.com.br/inss/" />
+                href="https://facilit.online/inss/" />
   </url>
 
   <!-- CALCULADORA DE FÉRIAS -->
   <url>
-    <loc>https://seudominio.com.br/ferias/</loc>
-    <lastmod>2026-05-20</lastmod>
+    <loc>https://facilit.online/ferias/</loc>
+    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR"
-                href="https://seudominio.com.br/ferias/" />
+                href="https://facilit.online/ferias/" />
   </url>
 
   <!-- CALCULADORA DE SEGURO-DESEMPREGO -->
   <url>
-    <loc>https://seudominio.com.br/seguro-desemprego/</loc>
-    <lastmod>2026-05-20</lastmod>
+    <loc>https://facilit.online/seguro-desemprego/</loc>
+    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR"
-                href="https://seudominio.com.br/seguro-desemprego/" />
+                href="https://facilit.online/seguro-desemprego/" />
   </url>
 
   <!-- CALCULADORA DE 13º PROPORCIONAL -->
   <url>
-    <loc>https://seudominio.com.br/13-proporcional/</loc>
-    <lastmod>2026-05-20</lastmod>
+    <loc>https://facilit.online/13-proporcional/</loc>
+    <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="pt-BR"
-                href="https://seudominio.com.br/13-proporcional/" />
+                href="https://facilit.online/13-proporcional/" />
   </url>
 
-  <!-- PÁGINA SOBRE / CONTATO (a criar) -->
-  <!--
+  <!-- PÁGINAS INSTITUCIONAIS -->
   <url>
-    <loc>https://seudominio.com.br/sobre/</loc>
-    <lastmod>2024-01-15</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <loc>https://facilit.online/privacidade/</loc>
+    <lastmod>2026-10-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://seudominio.com.br/privacidade/</loc>
-    <lastmod>2024-01-15</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://facilit.online/contato/</loc>
+    <lastmod>2026-10-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
-  -->
+  <url>
+    <loc>https://facilit.online/avisos-legais/</loc>
+    <lastmod>2026-10-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://facilit.online/aviso-legal/</loc>
+    <lastmod>2026-10-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
 
 </urlset>

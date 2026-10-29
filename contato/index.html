@@ -1,27 +1,75 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contato — Facilit</title>
-    <meta name="robots" content="index, follow">
-    <link rel="stylesheet" href="/shared/theme.css?v=3">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato — Facilit</title>
+  <meta name="robots" content="index, follow">
+  <link rel="stylesheet" href="/shared/theme.css?v=3">
+  <!-- Google AdSense -->
+  
+  <!-- Anti-flicker e scripts de tema -->
+  <script data-cfasync="false">
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("facilit-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme ? savedTheme === "dark" : prefersDark) {
+          document.documentElement.classList.add("theme-dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="/shared/theme.js" defer data-cfasync="false"></script>
 </head>
 <body class="theme-legal">
+  <header class="site-header" role="banner">
+    <div class="site-header__inner">
+      <a href="/" class="site-logo">
+        Facilit<span>.online</span>
+      </a>
 
-<main style="max-width: 800px; margin: 40px auto; padding: 0 20px; color: var(--text-main); min-height: 50vh;">
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="/rescisao/">Rescisão</a>
+        <a href="/fgts/">FGTS</a>
+        <a href="/inss/">INSS</a>
+        <a href="/ferias/">Férias</a>
+        <a href="/seguro-desemprego/">Seguro-Desemprego</a>
+        <a href="/13-proporcional/">13º Proporcional</a>
+        <a href="/cotacoes/">Cotações</a>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Alternar entre tema claro e escuro" title="Alternar tema">
+        <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main style="max-width: 800px; margin: 40px auto; padding: 0 20px; color: var(--text-main); min-height: 50vh; line-height: 1.7;">
     <h1 style="font-size: 28px; margin-bottom: 20px;">Contato</h1>
     
-    <p style="margin-bottom: 16px; line-height: 1.6;">Tem alguma dúvida, sugestão de nova ferramenta ou encontrou alguma inconsistência em nossos cálculos? Fale conosco.</p>
+    <p style="margin-bottom: 16px;">Tem alguma dúvida, sugestão de nova ferramenta, apontamento sobre parâmetros fiscais ou solicitação relacionada à privacidade de dados (LGPD)? Fale conosco.</p>
     
-    <p style="margin-bottom: 16px; line-height: 1.6;">Envie um e-mail diretamente para a nossa equipe:</p>
+    <p style="margin-bottom: 16px;">Envie uma mensagem diretamente para a nossa equipe e responsável de privacidade:</p>
     
     <p style="margin-bottom: 16px; font-size: 18px;">
         <a href="mailto:contato@facilit.online" style="color: var(--accent); font-weight: 600; text-decoration: none;">contato@facilit.online</a>
     </p>
     
-    <p style="margin-bottom: 16px; line-height: 1.6; color: var(--text-muted); font-size: 14px;">Responderemos o mais breve possível.</p>
-</main>
+    <p style="margin-bottom: 16px; color: var(--text-muted); font-size: 14px;">Atendimento gratuito por e-mail com resposta habitual em até 2 dias úteis.</p>
+  </main>
 
+  <footer class="site-footer" role="contentinfo">
+    <p>
+      © 2026 Facilit.online · Ferramentas online gratuitas ·
+      <a href="/privacidade/">Privacidade</a> ·
+      <a href="/contato/">Contato</a> ·
+      <a href="/avisos-legais/">Aviso Legal</a>
+    </p>
+    <p style="margin-top:6px; font-size:12px;">
+      As informações desta página têm caráter informativo e não substituem orientação jurídica, contábil ou financeira profissional.
+    </p>
+  </footer>
 </body>
 </html>
