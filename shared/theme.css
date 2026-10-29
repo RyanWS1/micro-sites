@@ -187,8 +187,9 @@ body {
   font: 16px/1.6 var(--font-body);
 }
 
-body:not([data-theme-ready="true"]) {
-  visibility: hidden;
+body {
+  /* Garante visibilidade imediata sem tela branca */
+  visibility: visible;
 }
 
 a {

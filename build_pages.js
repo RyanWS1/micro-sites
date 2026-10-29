@@ -3,8 +3,6 @@ const path = require('path');
 
 const rootDir = __dirname;
 
-const adsenseTag = '  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9126714118654533" crossorigin="anonymous" data-cfasync="false"></script>';
-
 const htmlFiles = [
   'index.html',
   '13-proporcional/index.html',
@@ -22,23 +20,24 @@ const htmlFiles = [
 
 htmlFiles.forEach(fileRel => {
   const filePath = path.join(rootDir, fileRel);
-  if (!fs.existsSync(filePath)) {
-    console.warn(`File not found: ${filePath}`);
-    return;
-  }
+  if (!fs.existsSync(filePath)) return;
 
   let content = fs.readFileSync(filePath, 'utf-8');
 
-  // Ensure AdSense tag is in <head>
-  if (!content.includes('ca-pub-9126714118654533')) {
-    if (content.includes('<!-- Google AdSense -->')) {
-      content = content.replace('<!-- Google AdSense -->', `<!-- Google AdSense -->\n${adsenseTag}`);
-    } else {
-      content = content.replace('</head>', `<!-- Google AdSense -->\n${adsenseTag}\n</head>`);
-    }
+  // Ensure data-theme-ready is set in inline script
+  if (!content.includes('data-theme-ready')) {
+    content = content.replace(
+      'document.documentElement.classList.add("theme-dark");\n        }',
+      'document.documentElement.classList.add("theme-dark");\n        }\n        document.documentElement.setAttribute("data-theme-ready", "true");'
+    );
+  }
+
+  // Also ensure body has data-theme-ready="true" fallback
+  if (!content.includes('data-theme-ready="true"')) {
+    content = content.replace(/<body class="([^"]+)">/i, '<body class="$1" data-theme-ready="true">');
   }
 
   fs.writeFileSync(filePath, content, 'utf-8');
-  console.log(`Verified AdSense tag in ${fileRel}`);
+  console.log(`Updated theme readiness in ${fileRel}`);
 });
-console.log('AdSense tags fully verified and injected.');
+console.log('All pages verified.');

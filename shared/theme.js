@@ -11,6 +11,13 @@
     }
   }
 
+  function markReady() {
+    document.documentElement.setAttribute("data-theme-ready", "true");
+    if (document.body) {
+      document.body.setAttribute("data-theme-ready", "true");
+    }
+  }
+
   function syncToggleState() {
     var toggleButton = document.querySelector(".theme-toggle");
     if (!toggleButton) return;
@@ -22,6 +29,7 @@
   }
 
   function initToggle() {
+    markReady();
     var toggleButton = document.querySelector(".theme-toggle");
     if (!toggleButton) return;
 
@@ -36,6 +44,8 @@
 
     syncToggleState();
   }
+
+  markReady();
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initToggle);

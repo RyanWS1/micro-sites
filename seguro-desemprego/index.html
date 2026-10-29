@@ -18,12 +18,13 @@
         if (savedTheme ? savedTheme === "dark" : prefersDark) {
           document.documentElement.classList.add("theme-dark");
         }
+        document.documentElement.setAttribute("data-theme-ready", "true");
       } catch (e) {}
     })();
   </script>
   <script src="/shared/theme.js" defer data-cfasync="false"></script>
 </head>
-<body class="theme-seguro-desemprego">
+<body class="theme-seguro-desemprego" data-theme-ready="true">
     <header class="site-header" role="banner">
     <div class="site-header__inner">
       <a href="/" class="site-logo">
