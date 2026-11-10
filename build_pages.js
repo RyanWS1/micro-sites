@@ -14,6 +14,8 @@ const htmlFiles = [
   'seguro-desemprego/index.html',
   'avisos-legais/index.html',
   'aviso-legal/index.html',
+  'termos/index.html',
+  'termos-de-uso/index.html',
   'contato/index.html',
   'privacidade/index.html',
   'sobre/index.html'
