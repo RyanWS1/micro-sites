@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Facilit.online | Ferramentas trabalhistas e financeiras</title>
-  <meta name="description" content="Rede de ferramentas utilitárias da Facilit: Rescisão, FGTS, INSS, Férias, Seguro-Desemprego, 13º proporcional e cotações em tempo real." />
+  <title>Facilit.online | Calculadoras Trabalhistas e Financeiras CLT Gratuitas</title>
+  <meta name="description" content="Simuladores trabalhistas gratuitos: Calcule Rescisão CLT, FGTS com multa de 40%, Desconto de INSS e IRRF, Férias com 1/3, Seguro-Desemprego e 13º Salário." />
   <link rel="stylesheet" href="/shared/theme.css?v=3" />
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9126714118654533" crossorigin="anonymous" data-cfasync="false"></script>
@@ -23,9 +23,27 @@
     })();
   </script>
   <script src="/shared/theme.js" defer data-cfasync="false"></script>
+
+  <!-- Schema.org WebSite & FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Facilit.online",
+    "url": "https://facilit.online/",
+    "description": "Rede de calculadoras e simuladores trabalhistas e financeiros gratuitos baseados na legislação brasileira vigente.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "BRL"
+    }
+  }
+  </script>
 </head>
 <body class="theme-facilit" data-theme-ready="true">
-    <header class="site-header" role="banner">
+  <header class="site-header" role="banner">
     <div class="site-header__inner">
       <a href="/" class="site-logo">
         Facilit<span>.online</span>
@@ -47,6 +65,7 @@
       </button>
     </div>
   </header>
+
   <div class="page-layout">
     <aside class="page-rail page-rail--left" aria-label="Publicidade lateral esquerda">
       <div class="page-rail__inner">
@@ -57,55 +76,177 @@
     <div class="page-center">
       <div class="page-shell">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Início</a> / Ferramentas
+          <a href="/">Início</a> / Ferramentas Trabalhistas
         </nav>
 
-    <section class="hero">
-      <div class="hero-badge">Facilit</div>
-      <h1>Ferramentas padronizadas para finanças, trabalho e rotina.</h1>
-      <p>
-        A família Facilit compartilha a mesma UX, o mesmo arquivo-base de tema e a mesma arquitetura
-        com SSI. Escolha uma ferramenta abaixo e navegue sempre no mesmo padrão visual.
-      </p>
-    </section>
+        <section class="hero">
+          <div class="hero-badge">Facilit Utilitários</div>
+          <h1>Ferramentas padronizadas para finanças, trabalho e rotina CLT.</h1>
+          <p>
+            Simuladores matemáticos gratuitos e independentes para calcular verbas rescisórias, depósitos do FGTS, descontos previdenciários, férias e seguro-desemprego em conformidade com a legislação federal.
+          </p>
+        </section>
 
         <main class="page-main">
           <section class="calc-grid" aria-label="Ferramentas da Facilit">
-        <a class="tool-link" href="/rescisao/">
-          <h3>Rescisão CLT</h3>
-          <p>Saldo de salário, aviso prévio, férias, 13º e multa do FGTS em uma visão consolidada.</p>
-          <span>Abrir calculadora</span>
-        </a>
-        <a class="tool-link" href="/fgts/">
-          <h3>FGTS</h3>
-          <p>Simule depósitos mensais, saldo acumulado, multa rescisória e saque-aniversário.</p>
-          <span>Abrir calculadora</span>
-        </a>
-        <a class="tool-link" href="/inss/">
-          <h3>INSS e IR</h3>
-          <p>Veja os descontos em folha e o salário líquido com tabela progressiva.</p>
-          <span>Abrir calculadora</span>
-        </a>
-        <a class="tool-link" href="/ferias/">
-          <h3>Férias</h3>
-          <p>Calcule férias integrais ou proporcionais, adicional de 1/3 e abono pecuniário.</p>
-          <span>Abrir calculadora</span>
-        </a>
-        <a class="tool-link" href="/seguro-desemprego/">
-          <h3>Seguro-Desemprego</h3>
-          <p>Descubra o valor estimado da parcela e a quantidade de parcelas conforme a solicitação.</p>
-          <span>Abrir calculadora</span>
-        </a>
-        <a class="tool-link" href="/13-proporcional/">
-          <h3>13º Proporcional</h3>
-          <p>Simule avos, adiantamento e desconto de INSS para estimar o líquido do 13º.</p>
-          <span>Abrir calculadora</span>
-        </a>
-        <a class="tool-link" href="/cotacoes/">
-          <h3>Cotações</h3>
-          <p>Acompanhe moeda e cripto em um painel escuro com atualização automática.</p>
-          <span>Abrir painel</span>
-        </a>
+            <a class="tool-link" href="/rescisao/">
+              <h3>Rescisão CLT</h3>
+              <p>Saldo de salário, aviso prévio, férias, 13º e multa do FGTS em uma visão consolidada.</p>
+              <span>Abrir calculadora</span>
+            </a>
+            <a class="tool-link" href="/fgts/">
+              <h3>FGTS e Multa</h3>
+              <p>Simule depósitos mensais de 8%, saldo acumulado, multa de 40% e saque-aniversário.</p>
+              <span>Abrir calculadora</span>
+            </a>
+            <a class="tool-link" href="/inss/">
+              <h3>INSS e Salário Líquido</h3>
+              <p>Veja os descontos progressivos em folha e a estimativa líquida com tabela atualizada.</p>
+              <span>Abrir calculadora</span>
+            </a>
+            <a class="tool-link" href="/ferias/">
+              <h3>Férias</h3>
+              <p>Calcule férias integrais ou proporcionais, adicional constitucional de 1/3 e abono pecuniário.</p>
+              <span>Abrir calculadora</span>
+            </a>
+            <a class="tool-link" href="/seguro-desemprego/">
+              <h3>Seguro-Desemprego</h3>
+              <p>Descubra o valor estimado da parcela e a quantidade de parcelas conforme a solicitação.</p>
+              <span>Abrir calculadora</span>
+            </a>
+            <a class="tool-link" href="/13-proporcional/">
+              <h3>13º Proporcional</h3>
+              <p>Simule avos trabalhados, primeira e segunda parcela com deduções do INSS.</p>
+              <span>Abrir calculadora</span>
+            </a>
+            <a class="tool-link" href="/cotacoes/">
+              <h3>Cotações em Tempo Real</h3>
+              <p>Acompanhe cotações de Dólar, Euro, Libra e criptoativos com dados atualizados.</p>
+              <span>Abrir painel</span>
+            </a>
+          </section>
+
+          <!-- Guia Didático e Informativo -->
+          <article class="card guide-card">
+            <h2>Guia Prático dos Direitos Trabalhistas no Brasil</h2>
+            <p>
+              A Consolidação das Leis do Trabalho (CLT), promulgada pelo Decreto-Lei nº 5.452/1943 e atualizada pela Reforma Trabalhista (Lei nº 13.467/2017), rege a grande maioria das relações formais de emprego no Brasil. Compreender como cada direito é calculado matematicamente evita erros frequentes na homologação de contratos e garante segurança tanto para colaboradores quanto para o setor de Recursos Humanos.
+            </p>
+
+            <h3>Comparativo de Verbas Rescisórias por Modalidade de Término de Contrato</h3>
+            <p>
+              O valor total que o empregado tem direito a receber no momento do desligamento varia expressivamente de acordo com quem tomou a iniciativa do término e o motivo:
+            </p>
+
+            <div class="guide-table-wrap">
+              <table class="guide-table">
+                <thead>
+                  <tr>
+                    <th>Direito / Verba</th>
+                    <th>Sem Justa Causa</th>
+                    <th>Pedido de Demissão</th>
+                    <th>Justa Causa (Falta Grave)</th>
+                    <th>Acordo Mútuo (Art. 484-A)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Saldo de Salário</strong></td>
+                    <td>Sim</td>
+                    <td>Sim</td>
+                    <td>Sim</td>
+                    <td>Sim</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Aviso Prévio</strong></td>
+                    <td>Sim (Trabalhado ou Indenizado)</td>
+                    <td>Cumpre ou Indeniza o Empregador</td>
+                    <td>Não</td>
+                    <td>Pela metade (50%) se indenizado</td>
+                  </tr>
+                  <tr>
+                    <td><strong>13º Salário Proporcional</strong></td>
+                    <td>Sim</td>
+                    <td>Sim</td>
+                    <td>Não</td>
+                    <td>Sim</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Férias Vencidas + 1/3</strong></td>
+                    <td>Sim</td>
+                    <td>Sim</td>
+                    <td>Sim</td>
+                    <td>Sim</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Férias Proporcionais + 1/3</strong></td>
+                    <td>Sim</td>
+                    <td>Sim</td>
+                    <td>Não</td>
+                    <td>Sim</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Saque do Saldo do FGTS</strong></td>
+                    <td>Sim (100% do saldo)</td>
+                    <td>Não (saldo fica retido)</td>
+                    <td>Não (saldo fica retido)</td>
+                    <td>Sim (até 80% do saldo)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Multa Rescisória do FGTS</strong></td>
+                    <td>Sim (40% integral)</td>
+                    <td>Não</td>
+                    <td>Não</td>
+                    <td>Sim (20% pela metade)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Seguro-Desemprego</strong></td>
+                    <td>Sim (se cumprida a carência)</td>
+                    <td>Não</td>
+                    <td>Não</td>
+                    <td>Não</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Prazo Legal para Pagamento das Verbas Rescisórias</h3>
+            <p>
+              Conforme o <strong>Artigo 477, § 6º da CLT</strong> (com a redação dada pela Reforma Trabalhista), a entrega ao empregado dos documentos que comprovem a comunicação da extinção contratual e o pagamento dos valores constantes no Termo de Rescisão de Contrato de Trabalho (TRCT) devem ser efetuados em <strong>até 10 (dez) dias corridos</strong> contados a partir do término do contrato de trabalho.
+            </p>
+            <div class="guide-highlight">
+              <strong>Multa por Atraso (Art. 477, § 8º):</strong> Caso o empregador não efetue o pagamento da rescisão no prazo legal de 10 dias corridos, será devida uma multa em favor do empregado no valor equivalente a <strong>um salário mensal</strong> do trabalhador, salvo se o próprio empregado tiver comprovadamente dado causa à mora.
+            </div>
+
+            <h3>Como Funciona a Arquitetura de Privacidade do Facilit</h3>
+            <p>
+              Ao utilizar qualquer calculadora da suíte Facilit, nenhuma informação de salário, remuneração, data de admissão ou saldo de contas é gravada em bancos de dados ou enviada pela internet. Todas as contas matemáticas são processadas pelo motor JavaScript nativo do seu próprio navegador. Isso garante confidencialidade total para seus dados financeiros.
+            </p>
+          </article>
+
+          <!-- FAQ Geral -->
+          <section class="card faq">
+            <h2>Perguntas Frequentes sobre a CLT e Cálculos Trabalhistas</h2>
+            <details>
+              <summary>Como é calculado o saldo de salário no mês da demissão?</summary>
+              <p>O saldo de salário corresponde aos dias efetivamente trabalhados no mês do desligamento. O valor é obtido dividindo-se o salário bruto contratual pela quantidade de dias do mês respectivo (geralmente 30 dias na convenção comercial padrão da CLT) e multiplicando pelo número de dias trabalhados até a data de desligamento.</p>
+            </details>
+            <details>
+              <summary>O que diz a Lei 12.506/2011 sobre o aviso prévio proporcional?</summary>
+              <p>A Lei Federal nº 12.506/2011 estabelece que o aviso prévio é de 30 dias para empregados com até 1 ano completo de serviço na mesma empresa. A cada ano subsequente completo trabalhado, são acrescidos 3 dias adicionais ao aviso prévio, até o limite máximo de 90 dias (atingido ao completar 20 anos na empresa).</p>
+            </details>
+            <details>
+              <summary>Quem pede demissão tem direito a sacar o FGTS e receber seguro-desemprego?</summary>
+              <p>Não. No pedido de demissão voluntário, o trabalhador abre mão do direito ao levantamento do FGTS depositado e da multa de 40%, além de não ter direito ao benefício do seguro-desemprego. O saldo do FGTS permanece na conta vinculada da Caixa até que ocorram hipóteses legais de saque (como aposentadoria, compra de imóvel próprio ou demissão sem justa causa futura).</p>
+            </details>
+            <details>
+              <summary>Como funcionam as alíquotas progressivas do INSS?</summary>
+              <p>Desde a Emenda Constitucional nº 103/2019, o desconto do INSS não incide de forma única sobre todo o salário. A cobrança é progressiva por faixas salariais: a primeira fatia é tributada em 7,5%, a segunda em 9%, a terceira em 12% e a quarta em 14%, respeitado o teto máximo de contribuição da Previdência Social.</p>
+            </details>
+            <details>
+              <summary>As estimativas geradas pelo Facilit substituem a homologação oficial?</summary>
+              <p>As ferramentas do Facilit possuem caráter simulativo, informativo e educativo. Elas auxiliam na conferência dos cálculos conforme a CLT geral, mas não substituem o Termo de Rescisão oficial homologado pela empresa, nem consideram cláusulas particulares de acordos ou convenções coletivas de sindicatos específicos.</p>
+            </details>
           </section>
         </main>
       </div>
@@ -117,9 +258,11 @@
       </div>
     </aside>
   </div>
-    <footer class="site-footer" role="contentinfo">
+
+  <footer class="site-footer" role="contentinfo">
     <p>
       © 2026 Facilit.online · Ferramentas online gratuitas ·
+      <a href="/sobre/">Sobre Nós</a> ·
       <a href="/privacidade/">Privacidade</a> ·
       <a href="/contato/">Contato</a> ·
       <a href="/avisos-legais/">Aviso Legal</a>

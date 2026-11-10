@@ -750,3 +750,64 @@ body.theme-dark .theme-toggle__icon--sun {
     height: 40px;
   }
 }
+
+/* Editorial & Educational Guides */
+.guide-card {
+  margin-top: 24px;
+}
+.guide-card h2 {
+  font-size: 22px;
+  color: var(--brand);
+  margin-bottom: 16px;
+}
+.guide-card h3 {
+  font-size: 17px;
+  color: var(--text-main);
+  margin: 22px 0 10px;
+}
+.guide-card p {
+  color: var(--text-main);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+.guide-card ul, .guide-card ol {
+  margin: 0 0 16px 24px;
+  color: var(--text-main);
+  line-height: 1.7;
+}
+.guide-card li {
+  margin-bottom: 8px;
+}
+.guide-highlight {
+  background: var(--surface-soft);
+  border-left: 4px solid var(--accent);
+  padding: 14px 18px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 18px 0;
+  font-size: 14px;
+  color: var(--text-main);
+}
+.guide-table-wrap {
+  overflow-x: auto;
+  margin: 18px 0;
+}
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.guide-table th, .guide-table td {
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+.guide-table th {
+  background: var(--surface-soft);
+  font-weight: 700;
+  color: var(--brand);
+}
+body.theme-dark .guide-card h2,
+body.theme-dark .guide-table th {
+  color: var(--accent);
+}
+

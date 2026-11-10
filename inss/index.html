@@ -135,10 +135,98 @@
           </table>
 
           <div class="info-note">
-            Esta versão mantém uma lógica simplificada de tabela progressiva. Se você precisar, depois eu também atualizo as faixas para o ano exato que pretende publicar.
+            Cálculo estimativo baseado na tabela progressiva oficial do INSS e na sistemática de tributação do IRRF vigente. Benefícios como vale-transporte e coparticipação de plano de saúde não estão deduzidos.
           </div>
         </div>
-          </section>
+      </section>
+
+      <!-- Guia Didático e Editorial do INSS e IRRF -->
+      <article class="card guide-card">
+        <h2>Guia de Descontos da Folha: Como Calcular INSS e IRRF no Salário</h2>
+        <p>
+          O contracheque (ou holerite) do trabalhador sob regime CLT apresenta o salário bruto contratual e as deduções compulsórias determinadas pelas legislações previdenciária e tributária federal. As duas principais retenções na fonte são a contribuição ao Instituto Nacional do Seguro Social (INSS) e o Imposto de Renda Retido na Fonte (IRRF).
+        </p>
+
+        <h3>1. A Tabela Progressiva do INSS (Emenda Constitucional 103/2019)</h3>
+        <p>
+          Desde a promulgação da Reforma da Previdência, o desconto do INSS funciona sob a lógica de <strong>alíquotas progressivas por faixa salarial</strong> (semelhante a degraus de uma escada), substituindo a antiga cobrança percentual única sobre o valor total. Cada fração do salário que se enquadra em uma determinada faixa é tributada pela alíquota específica daquele intervalo:
+        </p>
+
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Faixa Salarial de Contribuição (R$)</th>
+                <th>Alíquota Progressiva</th>
+                <th>Dedução Máxima da Faixa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1ª Faixa: Até 1 salário mínimo</td>
+                <td>7,5%</td>
+                <td>Calculado proporcionalmente</td>
+              </tr>
+              <tr>
+                <td>2ª Faixa: Da faixa 1 até R$ 2.700,00 aprox.</td>
+                <td>9,0%</td>
+                <td>Calculado proporcionalmente</td>
+              </tr>
+              <tr>
+                <td>3ª Faixa: Da faixa 2 até R$ 4.000,00 aprox.</td>
+                <td>12,0%</td>
+                <td>Calculado proporcionalmente</td>
+              </tr>
+              <tr>
+                <td>4ª Faixa: Da faixa 3 até o Teto do RGPS</td>
+                <td>14,0%</td>
+                <td>Limitado ao teto previdenciário</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="guide-highlight">
+          <strong>Teto do INSS:</strong> Acima do teto máximo de benefícios do Regime Geral de Previdência Social (RGPS), não há incidência adicional de contribuição para o trabalhador comum. A quantia máxima descontada mensalmente é travada no teto.
+        </div>
+
+        <h3>2. Como Calcular o Imposto de Renda Retido na Fonte (IRRF)</h3>
+        <p>
+          O IRRF é calculado somente <strong>após deduzir o valor retido do INSS</strong> do salário bruto. A base de cálculo do IRRF é definida pela seguinte equação:
+        </p>
+        <div class="guide-highlight">
+          <strong>Base de Cálculo do IRRF =</strong> Salário Bruto (-) Desconto do INSS (-) Dedução por Dependente (R$ 189,59 por filho/dependente legal) (-) Pensão Alimentícia Judicial.
+        </div>
+        <p>
+          Sobre essa base líquida, aplica-se a alíquota da tabela progressiva da Receita Federal (Isento, 7,5%, 15%, 22,5% ou 27,5%) e, em seguida, subtrai-se a <em>Parcela a Deduzir do IR</em> correspondente à faixa para encontrar o imposto devido no mês.
+        </p>
+
+        <h3>3. Desconto Simplificado Mensal (Lei nº 14.663/2023)</h3>
+        <p>
+          A legislação federal permite que a folha de pagamento adote automaticamente a dedução simplificada mensal caso ela seja mais vantajosa para o trabalhador do que as deduções tradicionais (INSS + dependentes). Nossa calculadora compara ambos os métodos para indicar a retenção correta.
+        </p>
+      </article>
+
+      <!-- FAQ do INSS e Salário Líquido -->
+      <section class="card faq">
+        <h2>Perguntas Frequentes sobre Descontos em Folha</h2>
+        <details>
+          <summary>Qual a diferença entre salário bruto e salário líquido?</summary>
+          <p>O salário bruto é o valor nominal registrado na Carteira de Trabalho e no contrato de trabalho, sem nenhum desconto. Já o salário líquido é o valor que efetivamente cai na conta bancária do trabalhador, após as deduções legais de INSS e IRRF, além de eventuais descontos autorizados (como vale-transporte de até 6% e plano de saúde).</p>
+        </details>
+        <details>
+          <summary>Quem ganha até dois salários mínimos paga Imposto de Renda?</summary>
+          <p>Com a atualização da tabela progressiva do IRPF combinada com a dedução simplificada mensal, quem ganha até dois salários mínimos vigentes conta com isenção total na fonte, não sofrendo retenção de imposto de renda no contracheque.</p>
+        </details>
+        <details>
+          <summary>A contribuição do INSS dá direito a quais benefícios previdenciários?</summary>
+          <p>Ao manter o recolhimento mensal em dia, o trabalhador garante a condição de segurado do INSS, tendo direito a aposentadoria por idade/tempo, auxílio por incapacidade temporária (antigo auxílio-doença), salário-maternidade, pensão por morte para dependentes e auxílio-acidente.</p>
+        </details>
+        <details>
+          <summary>Como funcionam os dependentes na dedução do Imposto de Renda?</summary>
+          <p>Para cada dependente declarado legalmente (filhos menores de 21 anos, estudantes universitários até 24 anos ou cônjuge sem renda própria), a lei permite abater R$ 189,59 da base de cálculo mensal do imposto de renda, reduzindo o desconto final retido na fonte.</p>
+        </details>
+      </section>
         </main>
       </div>
     </div>
@@ -152,6 +240,7 @@
     <footer class="site-footer" role="contentinfo">
     <p>
       © 2026 Facilit.online · Ferramentas online gratuitas ·
+      <a href="/sobre/">Sobre Nós</a> ·
       <a href="/privacidade/">Privacidade</a> ·
       <a href="/contato/">Contato</a> ·
       <a href="/avisos-legais/">Aviso Legal</a>

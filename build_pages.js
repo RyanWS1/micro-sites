@@ -15,7 +15,8 @@ const htmlFiles = [
   'avisos-legais/index.html',
   'aviso-legal/index.html',
   'contato/index.html',
-  'privacidade/index.html'
+  'privacidade/index.html',
+  'sobre/index.html'
 ];
 
 htmlFiles.forEach(fileRel => {
@@ -23,6 +24,14 @@ htmlFiles.forEach(fileRel => {
   if (!fs.existsSync(filePath)) return;
 
   let content = fs.readFileSync(filePath, 'utf-8');
+
+  // Ensure /sobre/ link is in footer
+  if (!content.includes('/sobre/')) {
+    content = content.replace(
+      '<a href="/privacidade/">Privacidade</a>',
+      '<a href="/sobre/">Sobre Nós</a> ·\n      <a href="/privacidade/">Privacidade</a>'
+    );
+  }
 
   // Ensure data-theme-ready is set in inline script
   if (!content.includes('data-theme-ready')) {
@@ -38,6 +47,6 @@ htmlFiles.forEach(fileRel => {
   }
 
   fs.writeFileSync(filePath, content, 'utf-8');
-  console.log(`Updated theme readiness in ${fileRel}`);
+  console.log(`Updated ${fileRel}`);
 });
 console.log('All pages verified.');
