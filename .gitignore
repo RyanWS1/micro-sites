@@ -1,5 +1,23 @@
+# Dependências e build
 node_modules/
+.wrangler/
+site.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Bancos locais e variáveis de ambiente
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+
+# Logs e sistema
+*.log
 .DS_Store
 Thumbs.db
-site.zip
-*.log
